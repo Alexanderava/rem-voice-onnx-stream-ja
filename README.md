@@ -26,13 +26,27 @@ rem-voice-onnx-stream-ja/
 ├── g2p_en/                占位（日语不用英文 G2P）
 ├── g2p_ja/                日语 Lindera 词典（76 MB，日语前端必需）
 ├── ref.wav / ref.txt      参考音及逐字转录
+├── bin/
+│   ├── gpt_sovits_demo    一次性合成（写 WAV）
+│   └── gpt_sovits_serve   ★ 常驻 sidecar（边合成边吐 PCM，见 SIDECAR.md）
+├── scripts/               源码与词典安装脚本
+├── SIDECAR.md             常驻服务协议（App 集成看这个）
 └── 试听样例_流式.wav       实测合成样例
 ```
 
 > 占位文件只有几 KB，是为了让 Rust 加载器通过初始化；**日语合成不会调用它们**。
 > 因此本包只能合成日语（含日文词典能处理的汉字混写），中英文会得不到正确读音。
 
-## 用法（开箱即用，无需 Rust）
+## 两种用法
+
+| 场景 | 用哪个 | 首音 |
+|---|---|---|
+| 一次性合成一段音频 | `bin/gpt_sovits_demo` | 合成完整句后写文件 |
+| 边合成边播放（App / 实时对话） | `bin/gpt_sovits_serve` | **331–504 ms**（模型常驻） |
+
+sidecar 的协议、帧格式和 App 集成建议见 [SIDECAR.md](SIDECAR.md)。
+
+## 用法（一次性合成，开箱即用）
 
 包内已带编译好的 arm64 推理器 `bin/gpt_sovits_demo`，直接跑：
 
