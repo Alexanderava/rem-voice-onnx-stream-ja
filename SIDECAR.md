@@ -33,12 +33,12 @@ sidecar 把模型常驻内存，**后续每次请求只剩合成时间**。实�
 
 ```json
 {"id":1,"text":"レムは、二二くんが大好きです。","lang":"ja"}
-{"id":2,"text":"おかえりなさい。","lang":"ja","block_tokens":4}
+{"id":2,"text":"おかえりなさい。","lang":"ja","block_tokens":8}
 ```
 
 - `id`：自增 u32，客户端自己维护
-- `lang`：`ja` / `zh` / `en` / `auto` / `yue`（本包只装了日语前端，其它语言会读音错误）
-- `block_tokens`：可选，覆盖启动时的默认块长
+- `lang`：本包只装了日语前端，请固定传 `ja`；`zh` / `en` / `auto` / `yue` 会读音错误
+- `block_tokens`：可选，覆盖启动时的默认块长；有效范围 **8–128**，小于 8 会返回 error（不要传 4）
 
 ## 帧格式（stdout，小端）
 
